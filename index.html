@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘 뭐 하지 — AI가 뽑은 1위로 바로 정하기</title>
+<meta name="description" content="뭐 먹지, 카페 어디 가지, 오늘 뭐 보지. AI 서비스 6곳이 추천한 브랜드 순위(GenRank.com) 1위로 바로 정해 드립니다.">
+<meta property="og:title" content="오늘 뭐 하지 — AI가 정해줌">
+<meta property="og:description" content="고민은 그만. AI가 뽑은 1위로 바로 정해 드립니다. 출처: GenRank.com">
+<style>
+  :root{
+    --paper:#f7f2e7; --paper2:#efe6d4; --ink:#1d1a14; --muted:#6f675a;
+    --red:#c63a2e; --red-dark:#a02c22; --line:#d8cdb6; --stamp:#2e5e4e;
+    --serif:"Noto Serif KR","Apple SD Gothic Neo",Georgia,serif;
+    --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper2);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  .sheet{max-width:680px;margin:0 auto;background:var(--paper);min-height:100vh;
+    border-left:1px solid var(--line);border-right:1px solid var(--line);
+    padding:28px 22px 56px;position:relative}
+  header{border-bottom:3px double var(--ink);padding-bottom:16px;margin-bottom:20px}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--red);font-weight:700}
+  h1{font-family:var(--serif);font-size:clamp(30px,7vw,42px);line-height:1.15;margin:8px 0 6px;font-weight:900}
+  .lede{color:var(--muted);font-size:15px}
+  .lede b{color:var(--ink)}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .meta a{color:var(--stamp);font-weight:700}
+  fieldset{border:none;margin:22px 0}
+  legend{font-family:var(--serif);font-weight:800;font-size:17px;margin-bottom:10px}
+  legend .no{color:var(--red);margin-right:6px}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choices label{cursor:pointer}
+  .choices input{position:absolute;opacity:0;pointer-events:none}
+  .choices span{display:inline-block;padding:9px 16px;border:1.5px solid var(--ink);border-radius:999px;
+    font-size:14.5px;font-weight:600;background:transparent;transition:all .15s}
+  .choices input:checked+span{background:var(--ink);color:var(--paper)}
+  .choices input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+  .draw{width:100%;padding:17px;font-size:18px;font-weight:800;font-family:var(--serif);
+    background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;letter-spacing:.02em}
+  .draw:hover{background:var(--red-dark)}
+  .draw:active{transform:translateY(1px)}
+  #result{display:none;margin-top:30px}
+  .ticket{border:1.5px solid var(--ink);background:#fffdf6;padding:22px 20px 8px;position:relative}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:64px;width:22px;height:22px;
+    background:var(--paper);border:1.5px solid var(--ink);border-radius:50%}
+  .ticket::before{left:-13px}.ticket::after{right:-13px}
+  .ticket-head{display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:6px}
+  .ticket-head .t{font-family:var(--serif);font-size:21px;font-weight:900}
+  .ticket-head .d{font-size:12.5px;color:var(--muted);text-align:right}
+  .stamp{position:absolute;top:14px;right:16px;transform:rotate(8deg);color:var(--stamp);
+    border:2px solid var(--stamp);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:800;
+    letter-spacing:.14em;opacity:.85}
+  ol.course{list-style:none}
+  ol.course li{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:15px 0;
+    border-bottom:1px dashed var(--line);align-items:start;animation:rise .45s both}
+  ol.course li:last-child{border-bottom:none}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .time{font-family:var(--serif);font-weight:800;font-size:15px;color:var(--red);padding-top:2px}
+  .slot{font-size:12px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+  .brand{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.25}
+  .brand .rank{color:var(--red);font-size:14px;vertical-align:3px;margin-left:5px;white-space:nowrap}
+  .why{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .alts{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .alts button{background:none;border:none;border-bottom:1px dotted var(--muted);color:var(--ink);
+    font:inherit;cursor:pointer;padding:0}
+  .alts button:hover{color:var(--red);border-color:var(--red)}
+  .src{font-size:12px;white-space:nowrap;padding-top:4px}
+  .src a{color:var(--stamp);font-weight:700;text-decoration:none;border-bottom:1px solid var(--stamp)}
+  .ticket-foot{border-top:1px dashed var(--line);padding:12px 0 14px;font-size:12.5px;color:var(--muted)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .actions button{padding:14px;font-size:15px;font-weight:700;border-radius:4px;cursor:pointer;font-family:var(--sans)}
+  .again{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink)}
+  .share{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .share:hover{background:var(--paper2)}
+  #toast{display:none;margin-top:12px;text-align:center;font-size:13.5px;color:var(--stamp);font-weight:700}
+  footer{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--stamp)}
+  @media(max-width:480px){
+    ol.course li{grid-template-columns:50px 1fr}
+    .src{grid-column:2;padding-top:0}
+    .actions{grid-template-columns:1fr}
+  }
+
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);margin:4px 0 22px}
+  .tabs button{padding:13px;font-size:15.5px;font-weight:800;font-family:var(--serif);background:transparent;border:none;cursor:pointer;color:var(--ink)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .worries{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .worries button{padding:20px 14px;text-align:left;background:#fffdf6;border:1.5px solid var(--ink);border-radius:4px;cursor:pointer;font-family:var(--sans)}
+  .worries button:hover{border-color:var(--red)}
+  .worries .q{display:block;font-family:var(--serif);font-size:19px;font-weight:900}
+  .worries .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  #decision{display:none;margin-top:24px}
+  .verdict{border:1.5px solid var(--ink);background:#fffdf6;padding:24px 20px;position:relative;text-align:center}
+  .verdict .vq{font-size:13px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+  .verdict .vbrand{font-family:var(--serif);font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.2;margin:10px 0 4px}
+  .verdict .vrank{color:var(--red);font-weight:800;font-size:15px}
+  .verdict .vwhy{color:var(--muted);font-size:14px;margin:10px auto 0;max-width:420px}
+  .verdict .vsrc{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .verdict .vsrc a{color:var(--stamp);font-weight:700}
+  .verdict .alts{margin-top:14px;font-size:13.5px}
+  .hidden{display:none!important}
+  @media(max-width:480px){.worries{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <p class="kicker">오늘 뭐 하지</p>
+    <h1>고민은 그만.<br>AI가 뽑은 1위로<br>바로 정해 드립니다</h1>
+    <p class="lede">AI 서비스 6곳에 물어 만든 브랜드 순위에서, 지금 고민에 맞는 <b>1위</b>를 바로 꺼내 드립니다. 마음에 안 들면 2·3위로 바꿀 수 있어요.</p>
+    <p class="meta">
+      <span>출처: <a href="https://www.genrank.com/ko-kr/contest" target="_blank" rel="noopener">GenRank.com</a></span>
+      <span>측정 주: <b id="week">불러오는 중</b></span>
+      <span>순위는 AI 추천 언급 기준이며 품질·판매 순위가 아닙니다</span>
+    </p>
+  </header>
+
+
+  <nav class="tabs" role="tablist">
+    <button id="tabDecide" role="tab" aria-selected="true" type="button">바로 정하기</button>
+    <button id="tabCourse" role="tab" aria-selected="false" type="button">하루 통째로 정하기</button>
+  </nav>
+
+  <section id="decideMode">
+    <div class="worries" id="worries"></div>
+    <section id="decision" aria-live="polite">
+      <div class="verdict">
+        <div class="stamp">AI 추천</div>
+        <p class="vq" id="vQuestion"></p>
+        <p class="vbrand" id="vBrand"></p>
+        <p class="vrank" id="vRank"></p>
+        <p class="vwhy" id="vWhy"></p>
+        <p class="alts" id="vAlts"></p>
+        <p class="vsrc" id="vSrc"></p>
+      </div>
+      <div class="actions">
+        <button class="again" id="vAgain" type="button">다른 걸로 정해줘</button>
+        <button class="share" id="vCopy" type="button">결과 복사하기</button>
+      </div>
+      <p id="vToast"></p>
+    </section>
+  </section>
+
+  <section id="courseMode" class="hidden">
+  <form id="picker">
+    <fieldset>
+      <legend><span class="no">하나.</span>누구와 보내는 하루인가요?</legend>
+      <div class="choices" id="situation">
+        <label><input type="radio" name="situation" value="date" checked><span>데이트</span></label>
+        <label><input type="radio" name="situation" value="solo"><span>혼자</span></label>
+        <label><input type="radio" name="situation" value="friends"><span>친구들과</span></label>
+        <label><input type="radio" name="situation" value="family"><span>가족과</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="no">둘.</span>오늘의 기분은요?</legend>
+      <div class="choices" id="mood">
+        <label><input type="radio" name="mood" value="calm" checked><span>느긋하게</span></label>
+        <label><input type="radio" name="mood" value="active"><span>신나게</span></label>
+        <label><input type="radio" name="mood" value="home"><span>집에서</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span class="no">셋.</span>지갑 사정은요?</legend>
+      <div class="choices" id="budget">
+        <label><input type="radio" name="budget" value="light" checked><span>가볍게</span></label>
+        <label><input type="radio" name="budget" value="full"><span>오늘은 제대로</span></label>
+      </div>
+    </fieldset>
+    <button class="draw" type="submit">하루 코스 뽑기</button>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <div class="ticket" id="ticket">
+      <div class="stamp">AI 추천</div>
+      <div class="ticket-head">
+        <div class="t" id="ticketTitle">오늘의 코스</div>
+        <div class="d" id="ticketDate"></div>
+      </div>
+      <ol class="course" id="course"></ol>
+      <p class="ticket-foot">출처: GenRank.com · 측정 주 <span class="week2">불러오는 중</span> · 각 칸의 "순위 보기"를 누르면 그 브랜드가 AI 답변에서 어떻게 언급됐는지 볼 수 있습니다.</p>
+    </div>
+    <div class="actions">
+      <button class="again" id="again" type="button">다시 뽑기</button>
+      <button class="share" id="share" type="button">공유 카드 저장</button>
+    </div>
+    <p id="toast"></p>
+  </section>
+
+  </section>
+
+  <footer>
+    <p>이 코스는 <a href="https://www.genrank.com/ko-kr/contest" target="_blank" rel="noopener">GenRank.com</a>이 AI 서비스 6곳(ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI탭, 네이버 AI 브리핑)에 질문해 집계한 브랜드 언급 순위를 씁니다. 순위가 높다고 더 좋은 브랜드라는 뜻은 아닙니다. AI가 먼저 떠올리는 이름이라는 뜻입니다.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* ============================================================
+   데이터 로딩 층
+   - 순위는 GenRank.com API v2에서 가져온 실데이터다.
+   - API 키는 브라우저에 넣지 않는다. scripts/refresh_data.py가
+     API를 읽어 data.json과 아래 EMBEDDED_RANKINGS를 갱신한다.
+   - 브랜드 링크: https://www.genrank.com/ko-kr/e/{slug}
+     카테고리 링크: https://www.genrank.com/ko-kr/c/{slug}
+     slug는 API 응답의 실제 값이다.
+   ============================================================ */
+const GENRANK = "https://www.genrank.com/ko-kr";
+/*DATA-START*/
+const EMBEDDED_RANKINGS = {
+  "week": "2026-12-27 시작 주",
+  "week_start": "2026-12-27",
+  "categories": {
+    "cafe": {
+      "name": "카페 및 베이커리",
+      "slug": "places-cafes",
+      "brands": [
+        {
+          "name": "컴포즈커피",
+          "slug": "컴포즈커피"
+        },
+        {
+          "name": "투썸",
+          "slug": "투썸"
+        },
+        {
+          "name": "메가커피",
+          "slug": "메가커피"
+        }
+      ]
+    },
+    "dining": {
+      "name": "외식 프랜차이즈",
+      "slug": "services-restaurant-brands",
+      "brands": [
+        {
+          "name": "맘스터치",
+          "slug": "맘스터치"
+        },
+        {
+          "name": "버거킹",
+          "slug": "버거킹"
+        },
+        {
+          "name": "샐러디",
+          "slug": "샐러디"
+        }
+      ]
+    },
+    "social": {
+      "name": "사교 활동",
+      "slug": "activities-social",
+      "brands": [
+        {
+          "name": "보드게임 카페",
+          "slug": "보드게임-카페"
+        },
+        {
+          "name": "방탈출",
+          "slug": "방탈출"
+        },
+        {
+          "name": "노래방",
+          "slug": "노래방"
+        }
+      ]
+    },
+    "thrill": {
+      "name": "라이프 이벤트 및 경험",
+      "slug": "events-life",
+      "brands": [
+        {
+          "name": "패러글라이딩",
+          "slug": "패러글라이딩"
+        },
+        {
+          "name": "Skydiving",
+          "slug": "skydiving"
+        },
+        {
+          "name": "부여 열기구 자유비행",
+          "slug": "부여-열기구-자유비행"
+        }
+      ]
+    },
+    "store": {
+      "name": "편의점",
+      "slug": "services-retail-convenience",
+      "brands": [
+        {
+          "name": "CU",
+          "slug": "cu"
+        },
+        {
+          "name": "GS25",
+          "slug": "gs25"
+        },
+        {
+          "name": "세븐일레븐",
+          "slug": "세븐일레븐"
+        }
+      ]
+    },
+    "drama": {
+      "name": "K-드라마",
+      "slug": "content-tv-kdramas",
+      "brands": [
+        {
+          "name": "갯마을 차차차",
+          "slug": "갯마을-차차차"
+        },
+        {
+          "name": "오징어 게임",
+          "slug": "오징어-게임"
+        },
+        {
+          "name": "나의 아저씨",
+          "slug": "나의-아저씨"
+        }
+      ]
+    },
+    "anime": {
+      "name": "애니메이션 시리즈",
+      "slug": "content-tv-anime",
+      "brands": [
+        {
+          "name": "강철의 연금술사: BROTHERHOOD",
+          "slug": "강철의-연금술사-brotherhood"
+        },
+        {
+          "name": "진격의 거인 (애니메이션)",
+          "slug": "attack-on-titan-anime-series"
+        },
+        {
+          "name": "스파이×가족",
+          "slug": "스파이-가족"
+        }
+      ]
+    },
+    "sleep": {
+      "name": "수면 용품",
+      "slug": "products-health-sleep",
+      "brands": [
+        {
+          "name": "컴포럽 프리미엄 암막 수면안대",
+          "slug": "컴포럽-프리미엄-암막-수면안대"
+        },
+        {
+          "name": "템퍼",
+          "slug": "템퍼"
+        },
+        {
+          "name": "시몬스",
+          "slug": "시몬스"
+        }
+      ]
+    },
+    "sauna": {
+      "name": "사우나 및 목욕 시설",
+      "slug": "places-bathhouses",
+      "brands": [
+        {
+          "name": "스플라스 리솜",
+          "slug": "스플라스-리솜"
+        },
+        {
+          "name": "아산 파라다이스 스파 도고",
+          "slug": "아산-파라다이스-스파-도고"
+        },
+        {
+          "name": "덕구온천",
+          "slug": "덕구온천"
+        }
+      ]
+    }
+  }
+};
+/*DATA-END*/
+async function loadRankings(){
+  // 배포본은 data.json을 먼저 읽고, 없으면 내장 데이터로 동작한다.
+  try{
+    const res = await fetch("data.json", {cache:"no-cache"});
+    if(res.ok) return await res.json();
+  }catch(e){/* file:// 등에서는 내장 데이터 사용 */}
+  return EMBEDDED_RANKINGS;
+}
+
+/* 코스 설계: 상황·기분·예산에 따라 슬롯 카테고리가 달라진다 */
+const SLOT_PLANS = {
+  date:    { label:"데이트 코스",    slots:["cafe","dining","social","store","drama"] },
+  solo:    { label:"혼자 보내는 하루", slots:["cafe","dining","social","store","anime"] },
+  friends: { label:"친구들과 하루",  slots:["cafe","dining","social","store","drama"] },
+  family:  { label:"가족과 하루",    slots:["cafe","dining","sauna","store","drama"] }
+};
+const SLOT_META = [
+  { time:"09:30", label:"아침, 첫 잔",   why:"하루의 첫 칸. AI가 가장 먼저 떠올린 카페에서 시작합니다." },
+  { time:"12:30", label:"점심",          why:"고민 없이 1위로. 메뉴 결정에 쓰는 에너지를 아낍니다." },
+  { time:"15:00", label:"오후 활동",      why:"오늘 하루의 본편. 이 칸이 하루의 기억을 만듭니다." },
+  { time:"18:30", label:"저녁 간식",      why:"집에 가기 전 들르는 칸. 1위 편의점에서 마무리 장보기." },
+  { time:"21:00", label:"밤 마무리",      why:"소파에 앉아 보는 칸. AI 추천 1위 작품으로 하루를 닫습니다." }
+];
+const MOOD_SWAPS = { // 기분이 코스를 바꾸는 지점
+  active: { 2:"thrill" },          // 오후 활동 → 패러글라이딩 등
+  home:   { 2:"anime", 4:"sleep" } // 활동·마무리 → 집콕
+};
+const BUDGET_NOTE = {
+  light:"가볍게 가는 날이라 각 칸 1위 중에서도 부담 없는 선택부터 보여 드립니다.",
+  full:"오늘은 제대로 가는 날. 2·3위까지 눌러 보고 골라도 좋습니다."
+};
+
+let rankings = null, current = null;
+
+const $ = s => document.querySelector(s);
+function pick(name){ return document.querySelector(`input[name="${name}"]:checked`).value; }
+function shuffle(a){ const x=[...a]; for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; }
+
+function buildCourse(){
+  const situation = pick("situation"), mood = pick("mood"), budget = pick("budget");
+  const plan = SLOT_PLANS[situation];
+  const slots = plan.slots.map((cat,i)=> (MOOD_SWAPS[mood]||{})[i] || cat);
+  // 다시 뽑을 때마다 1위 고정이 아니라 상위 3위 안에서 섞이되, 첫 뽑기는 1위 중심
+  const firstDraw = !current;
+  const items = slots.map((catKey,i)=>{
+    const cat = rankings.categories[catKey];
+    const order = firstDraw ? [0,1,2] : shuffle([0,1,2]);
+    return { slot:i, catKey, cat, order, chosen:order[0] };
+  });
+  current = { situation, mood, budget, label:plan.label, items };
+  render();
+}
+
+function render(){
+  const ol = $("#course"); ol.innerHTML = "";
+  $("#ticketTitle").textContent = current.label;
+  const today = new Date();
+  $("#ticketDate").innerHTML = today.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})
+    + "<br>" + BUDGET_NOTE[current.budget];
+  current.items.forEach((item,idx)=>{
+    const meta = SLOT_META[item.slot];
+    const brand = item.cat.brands[item.chosen];
+    const li = document.createElement("li");
+    li.style.animationDelay = (idx*0.08)+"s";
+    const alts = item.order.filter(o=>o!==item.chosen).map(o=>{
+      const b = item.cat.brands[o];
+      return `<button type="button" data-slot="${idx}" data-brand="${o}">${o+1}위 ${b.name}</button>`;
+    }).join(" · ");
+    li.innerHTML = `
+      <div class="time">${meta.time}</div>
+      <div>
+        <div class="slot">${meta.label} · <a href="${GENRANK}/c/${item.cat.slug}" target="_blank" rel="noopener" style="color:inherit">${item.cat.name}</a></div>
+        <div class="brand">${brand.name}<span class="rank">AI 추천 ${item.chosen+1}위</span></div>
+        <p class="why">${meta.why}</p>
+        <p class="alts">바꾸기: ${alts}</p>
+      </div>
+      <div class="src"><a href="${GENRANK}/e/${encodeURIComponent(brand.slug)}" target="_blank" rel="noopener">순위 보기 ↗</a></div>`;
+    ol.appendChild(li);
+  });
+  ol.querySelectorAll(".alts button").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const item = current.items[+btn.dataset.slot];
+      item.chosen = +btn.dataset.brand;
+      render();
+    });
+  });
+  $("#result").style.display = "block";
+  $("#result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function courseText(){
+  const lines = current.items.map(item=>{
+    const b = item.cat.brands[item.chosen];
+    return `${SLOT_META[item.slot].time} ${SLOT_META[item.slot].label} — ${b.name} (AI 추천 ${item.chosen+1}위)`;
+  });
+  return `[AI 취향 하루 코스] ${current.label}\n` + lines.join("\n")
+    + `\n출처: GenRank.com (측정 주 ${rankings.week})`;
+}
+
+function saveShareCard(){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");
+  x.fillStyle="#f7f2e7";x.fillRect(0,0,W,H);
+  x.strokeStyle="#1d1a14";x.lineWidth=4;x.strokeRect(48,48,W-96,H-96);
+  x.fillStyle="#c63a2e";x.font="700 34px sans-serif";x.fillText("AI 취향 하루 코스",96,150);
+  x.fillStyle="#1d1a14";x.font="900 72px serif";x.fillText(current.label,96,240);
+  let y=360;
+  current.items.forEach(item=>{
+    const b=item.cat.brands[item.chosen];
+    x.fillStyle="#c63a2e";x.font="800 40px serif";x.fillText(SLOT_META[item.slot].time,96,y);
+    x.fillStyle="#6f675a";x.font="600 30px sans-serif";
+    x.fillText(`${SLOT_META[item.slot].label} · ${item.cat.name}`,250,y-38);
+    x.fillStyle="#1d1a14";x.font="900 52px serif";
+    const name=b.name.length>16?b.name.slice(0,16)+"…":b.name;
+    x.fillText(name,250,y+22);
+    x.fillStyle="#c63a2e";x.font="800 32px sans-serif";
+    x.fillText(`AI 추천 ${item.chosen+1}위`,250,y+72);
+    y+=185;
+  });
+  x.fillStyle="#6f675a";x.font="600 30px sans-serif";
+  x.fillText(`출처: GenRank.com · 측정 주 ${rankings.week}`,96,H-110);
+  const a=document.createElement("a");
+  a.download="ai-course.png";a.href=c.toDataURL("image/png");a.click();
+  navigator.clipboard && navigator.clipboard.writeText(courseText()).catch(()=>{});
+  toast("공유 카드를 저장했고, 코스 텍스트도 복사했어요.");
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.style.display="block";
+  setTimeout(()=>t.style.display="none",3500); }
+
+document.getElementById("picker").addEventListener("submit",e=>{e.preventDefault();buildCourse();});
+document.getElementById("again").addEventListener("click",buildCourse);
+document.getElementById("share").addEventListener("click",saveShareCard);
+
+
+/* 바로 정하기: 고민 -> 카테고리 */
+const WORRIES = [
+  { q:"뭐 먹지?",        sub:"외식 프랜차이즈 1위", cat:"dining",
+    why:"메뉴 고민에 쓰는 시간을 아끼세요. AI가 가장 먼저 떠올린 곳으로 갑니다." },
+  { q:"카페 어디 가지?",  sub:"카페 및 베이커리 1위", cat:"cafe",
+    why:"자리 있는 곳 찾다 지치지 마세요. 일단 1위부터 찍고 출발합니다." },
+  { q:"오늘 뭐 보지?",    sub:"K-드라마 1위", cat:"drama",
+    why:"볼 것 고르다 밤이 다 갑니다. AI 추천 1위부터 재생하세요." },
+  { q:"애니 뭐 보지?",    sub:"애니메이션 시리즈 1위", cat:"anime",
+    why:"입문작 고민은 끝. AI가 먼저 떠올린 작품부터 봅니다." },
+  { q:"주말에 뭐 하지?",  sub:"사교 활동 1위", cat:"social",
+    why:"주말 계획, 1위 하나로 정합니다. 나머지는 가서 정하세요." },
+  { q:"짜릿한 거 없을까?", sub:"라이프 이벤트 및 경험 1위", cat:"thrill",
+    why:"평범한 주말이 지겹다면, AI가 뽑은 1위 경험으로 갑니다." },
+  { q:"편의점 뭐 사지?",  sub:"편의점 1위", cat:"store",
+    why:"어느 편의점으로 갈지부터 정해 드립니다. 장바구니는 그다음입니다." },
+  { q:"푹 쉬고 싶어",     sub:"사우나 및 목욕 시설 1위", cat:"sauna",
+    why:"쉬는 것도 결정입니다. AI 추천 1위에서 몸부터 풀어 보세요." }
+];
+let decision = null;
+function renderWorries(){
+  const box = $("#worries"); box.innerHTML = "";
+  WORRIES.forEach((w,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="q">${w.q}</span><span class="s">${w.sub}</span>`;
+    b.addEventListener("click",()=>decide(i,0));
+    box.appendChild(b);
+  });
+}
+function decide(worryIdx, brandIdx){
+  decision = { worry:WORRIES[worryIdx], worryIdx, chosen:brandIdx };
+  renderDecision();
+}
+function renderDecision(){
+  const cat = rankings.categories[decision.worry.cat];
+  const brand = cat.brands[decision.chosen];
+  $("#vQuestion").textContent = decision.worry.q + " · " + cat.name;
+  $("#vBrand").textContent = brand.name;
+  $("#vRank").textContent = "AI 추천 " + (decision.chosen+1) + "위";
+  $("#vWhy").textContent = decision.worry.why;
+  const alts = [0,1,2].filter(o=>o!==decision.chosen).map(o=>
+    `<button type="button" data-brand="${o}">${o+1}위 ${cat.brands[o].name}</button>`).join(" · ");
+  $("#vAlts").innerHTML = "바꾸기: " + alts;
+  $("#vAlts").querySelectorAll("button").forEach(btn=>
+    btn.addEventListener("click",()=>decide(decision.worryIdx,+btn.dataset.brand)));
+  $("#vSrc").innerHTML = `출처: GenRank.com · 측정 주 ${rankings.week} · `
+    + `<a href="${GENRANK}/e/${encodeURIComponent(brand.slug)}" target="_blank" rel="noopener">순위 보기 ↗</a> · `
+    + `<a href="${GENRANK}/c/${cat.slug}" target="_blank" rel="noopener">${cat.name} 전체 순위</a>`;
+  $("#decision").style.display = "block";
+  $("#decision").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("vAgain").addEventListener("click",()=>{
+  if(!decision) return;
+  const others = [0,1,2].filter(o=>o!==decision.chosen);
+  decide(decision.worryIdx, others[Math.floor(Math.random()*others.length)]);
+});
+document.getElementById("vCopy").addEventListener("click",()=>{
+  if(!decision) return;
+  const cat = rankings.categories[decision.worry.cat];
+  const brand = cat.brands[decision.chosen];
+  const text = `${decision.worry.q} 오늘은 ${brand.name} (AI 추천 ${decision.chosen+1}위)\n출처: GenRank.com (측정 주 ${rankings.week})`;
+  navigator.clipboard && navigator.clipboard.writeText(text).catch(()=>{});
+  const t=$("#vToast"); t.textContent="결과를 복사했어요."; t.style.display="block"; t.style.textAlign="center";
+  t.style.color="var(--stamp)"; t.style.fontWeight="700"; t.style.marginTop="12px";
+  setTimeout(()=>t.style.display="none",3000);
+});
+
+/* 모드 전환 */
+function setMode(course){
+  $("#decideMode").classList.toggle("hidden",course);
+  $("#courseMode").classList.toggle("hidden",!course);
+  $("#tabDecide").setAttribute("aria-selected",String(!course));
+  $("#tabCourse").setAttribute("aria-selected",String(course));
+}
+document.getElementById("tabDecide").addEventListener("click",()=>setMode(false));
+document.getElementById("tabCourse").addEventListener("click",()=>setMode(true));
+
+loadRankings().then(r=>{
+  rankings=r;
+  document.getElementById("week").textContent=r.week;
+  document.querySelector(".week2").textContent=r.week;
+  renderWorries();
+});
+</script>
+</body>
+</html>

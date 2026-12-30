@@ -1,0 +1,169 @@
+{
+  "week": "2026-12-27 시작 주",
+  "week_start": "2026-12-27",
+  "source": "GenRank.com",
+  "categories": {
+    "cafe": {
+      "name": "카페 및 베이커리",
+      "slug": "places-cafes",
+      "brands": [
+        {
+          "name": "컴포즈커피",
+          "slug": "컴포즈커피"
+        },
+        {
+          "name": "투썸",
+          "slug": "투썸"
+        },
+        {
+          "name": "메가커피",
+          "slug": "메가커피"
+        }
+      ]
+    },
+    "dining": {
+      "name": "외식 프랜차이즈",
+      "slug": "services-restaurant-brands",
+      "brands": [
+        {
+          "name": "맘스터치",
+          "slug": "맘스터치"
+        },
+        {
+          "name": "버거킹",
+          "slug": "버거킹"
+        },
+        {
+          "name": "샐러디",
+          "slug": "샐러디"
+        }
+      ]
+    },
+    "social": {
+      "name": "사교 활동",
+      "slug": "activities-social",
+      "brands": [
+        {
+          "name": "보드게임 카페",
+          "slug": "보드게임-카페"
+        },
+        {
+          "name": "방탈출",
+          "slug": "방탈출"
+        },
+        {
+          "name": "노래방",
+          "slug": "노래방"
+        }
+      ]
+    },
+    "thrill": {
+      "name": "라이프 이벤트 및 경험",
+      "slug": "events-life",
+      "brands": [
+        {
+          "name": "패러글라이딩",
+          "slug": "패러글라이딩"
+        },
+        {
+          "name": "Skydiving",
+          "slug": "skydiving"
+        },
+        {
+          "name": "부여 열기구 자유비행",
+          "slug": "부여-열기구-자유비행"
+        }
+      ]
+    },
+    "store": {
+      "name": "편의점",
+      "slug": "services-retail-convenience",
+      "brands": [
+        {
+          "name": "CU",
+          "slug": "cu"
+        },
+        {
+          "name": "GS25",
+          "slug": "gs25"
+        },
+        {
+          "name": "세븐일레븐",
+          "slug": "세븐일레븐"
+        }
+      ]
+    },
+    "drama": {
+      "name": "K-드라마",
+      "slug": "content-tv-kdramas",
+      "brands": [
+        {
+          "name": "갯마을 차차차",
+          "slug": "갯마을-차차차"
+        },
+        {
+          "name": "오징어 게임",
+          "slug": "오징어-게임"
+        },
+        {
+          "name": "나의 아저씨",
+          "slug": "나의-아저씨"
+        }
+      ]
+    },
+    "anime": {
+      "name": "애니메이션 시리즈",
+      "slug": "content-tv-anime",
+      "brands": [
+        {
+          "name": "강철의 연금술사: BROTHERHOOD",
+          "slug": "강철의-연금술사-brotherhood"
+        },
+        {
+          "name": "진격의 거인 (애니메이션)",
+          "slug": "attack-on-titan-anime-series"
+        },
+        {
+          "name": "스파이×가족",
+          "slug": "스파이-가족"
+        }
+      ]
+    },
+    "sleep": {
+      "name": "수면 용품",
+      "slug": "products-health-sleep",
+      "brands": [
+        {
+          "name": "컴포럽 프리미엄 암막 수면안대",
+          "slug": "컴포럽-프리미엄-암막-수면안대"
+        },
+        {
+          "name": "템퍼",
+          "slug": "템퍼"
+        },
+        {
+          "name": "시몬스",
+          "slug": "시몬스"
+        }
+      ]
+    },
+    "sauna": {
+      "name": "사우나 및 목욕 시설",
+      "slug": "places-bathhouses",
+      "brands": [
+        {
+          "name": "스플라스 리솜",
+          "slug": "스플라스-리솜"
+        },
+        {
+          "name": "아산 파라다이스 스파 도고",
+          "slug": "아산-파라다이스-스파-도고"
+        },
+        {
+          "name": "덕구온천",
+          "slug": "덕구온천"
+        }
+      ]
+    }
+  }
+}
