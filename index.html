@@ -7,116 +7,160 @@
 <meta name="description" content="뭐 먹지, 카페 어디 가지, 오늘 뭐 보지. AI 서비스 6곳이 추천한 브랜드 순위(GenRank.com) 1위로 바로 정해 드립니다.">
 <meta property="og:title" content="오늘 뭐 하지 — AI가 정해줌">
 <meta property="og:description" content="고민은 그만. AI가 뽑은 1위로 바로 정해 드립니다. 출처: GenRank.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
-    --paper:#f7f2e7; --paper2:#efe6d4; --ink:#1d1a14; --muted:#6f675a;
-    --red:#c63a2e; --red-dark:#a02c22; --line:#d8cdb6; --stamp:#2e5e4e;
-    --serif:"Noto Serif KR","Apple SD Gothic Neo",Georgia,serif;
-    --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --bg:#faf9f6; --ink:#141310; --muted:#767268; --line:#e4e1d8;
+    --yellow:#ffd21f; --yellow-ink:#141310;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--paper2);color:var(--ink);font-family:var(--sans);line-height:1.55}
-  .sheet{max-width:680px;margin:0 auto;background:var(--paper);min-height:100vh;
-    border-left:1px solid var(--line);border-right:1px solid var(--line);
-    padding:28px 22px 56px;position:relative}
-  header{border-bottom:3px double var(--ink);padding-bottom:16px;margin-bottom:20px}
-  .kicker{font-size:12px;letter-spacing:.28em;color:var(--red);font-weight:700}
-  h1{font-family:var(--serif);font-size:clamp(30px,7vw,42px);line-height:1.15;margin:8px 0 6px;font-weight:900}
-  .lede{color:var(--muted);font-size:15px}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+    font-feature-settings:"tnum" 1}
+  .sheet{max-width:600px;margin:0 auto;padding:0 24px 72px}
+  @media(min-width:900px){.sheet{max-width:640px}}
+
+  /* 헤더 */
+  header{padding:44px 0 8px}
+  .brand-row{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .logo{width:34px;height:34px;background:var(--ink);color:var(--yellow);border-radius:9px;
+    display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-.02em}
+  .brand-name{white-space:nowrap;font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .brand-week{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+  .brand-week b{color:var(--ink)}
+  h1{font-size:clamp(38px,9.5vw,54px);line-height:1.12;font-weight:900;letter-spacing:-.035em}
+  h1 .hl{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 2px}
+  .lede{margin-top:16px;font-size:16.5px;color:#45423a;max-width:30em}
   .lede b{color:var(--ink)}
-  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
-  .meta a{color:var(--stamp);font-weight:700}
-  fieldset{border:none;margin:22px 0}
-  legend{font-family:var(--serif);font-weight:800;font-size:17px;margin-bottom:10px}
-  legend .no{color:var(--red);margin-right:6px}
+  .meta{margin-top:18px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+  .meta a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+
+  /* 탭 */
+  .tabs{display:flex;background:#eceae2;border-radius:999px;padding:5px;margin:34px 0 8px}
+  .tabs button{flex:1;padding:13px 8px;font-size:16px;font-weight:800;font-family:var(--sans);
+    background:transparent;border:none;border-radius:999px;cursor:pointer;color:var(--muted);
+    letter-spacing:-.01em;transition:background .18s,color .18s}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;
+    box-shadow:0 4px 14px rgba(20,19,16,.22)}
+
+  /* 고민 목록 */
+  .worries{margin-top:10px}
+  .worries button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+    background:none;border:none;border-bottom:1px solid var(--line);cursor:pointer;
+    padding:21px 4px;font-family:var(--sans);color:var(--ink);transition:padding .15s}
+  .worries button:first-child{border-top:1px solid var(--line)}
+  .worries button:hover{padding-left:12px}
+  .worries button:active{background:#f1efe6}
+  .worries .num{font-size:13px;font-weight:800;color:var(--muted);width:26px;flex:none}
+  .worries .q{display:block;font-size:clamp(21px,5.6vw,26px);font-weight:850;letter-spacing:-.03em;line-height:1.2}
+  .worries .s{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;font-weight:600}
+  .worries button>span:nth-child(2){flex:1;min-width:0}
+  .worries .arrow{margin-left:auto;flex:none;width:38px;height:38px;border:1.5px solid var(--ink);
+    border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;transition:all .15s}
+  .worries button:hover .arrow{background:var(--yellow);border-color:var(--yellow)}
+
+  /* 결과 */
+  #decision{display:none;margin-top:30px}
+  .verdict{background:var(--ink);color:#fff;border-radius:26px;padding:34px 28px 30px;
+    position:relative;overflow:hidden;animation:pop .4s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+  .verdict::after{content:"1";position:absolute;right:-14px;top:-58px;font-size:230px;
+    font-weight:900;color:rgba(255,210,31,.14);line-height:1;pointer-events:none}
+  .vq{font-size:14px;font-weight:700;color:#b9b5a8;letter-spacing:.02em}
+  .vrank{display:inline-block;white-space:nowrap;margin-top:20px;background:var(--yellow);color:var(--yellow-ink);
+    font-weight:900;font-size:14.5px;padding:6px 14px;border-radius:999px;letter-spacing:-.01em}
+  .vbrand{font-size:clamp(42px,11vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.08;
+    margin-top:14px;word-break:keep-all;position:relative;z-index:1}
+  .vwhy{margin-top:16px;font-size:15.5px;color:#d8d4c8;max-width:26em;position:relative;z-index:1}
+  .alts{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);
+    font-size:14px;color:#b9b5a8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:relative;z-index:1}
+  .alts button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;
+    font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .alts button:hover{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
+  .vsrc{margin-top:20px;font-size:13px;color:#9d998c;position:relative;z-index:1}
+  .vsrc a{color:var(--yellow);font-weight:700;text-underline-offset:3px}
+
+  .actions{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:14px}
+  .actions button{padding:18px 10px;font-size:16.5px;font-weight:850;border-radius:16px;
+    cursor:pointer;font-family:var(--sans);letter-spacing:-.01em;transition:transform .1s,background .15s}
+  .actions button:active{transform:scale(.98)}
+  .again{background:var(--yellow);color:var(--yellow-ink);border:none}
+  .again:hover{background:#ffdb4d}
+  .share{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .share:hover{border-color:var(--ink)}
+  #toast,#vToast{display:none;margin-top:14px;text-align:center;font-size:14px;font-weight:750}
+
+  /* 코스 모드 */
+  fieldset{border:none;margin:30px 0 0}
+  legend{font-weight:850;font-size:19px;letter-spacing:-.02em;margin-bottom:14px}
+  legend .no{color:var(--muted);font-size:13px;font-weight:800;margin-right:8px;vertical-align:2px}
   .choices{display:flex;flex-wrap:wrap;gap:8px}
   .choices label{cursor:pointer}
   .choices input{position:absolute;opacity:0;pointer-events:none}
-  .choices span{display:inline-block;padding:9px 16px;border:1.5px solid var(--ink);border-radius:999px;
-    font-size:14.5px;font-weight:600;background:transparent;transition:all .15s}
-  .choices input:checked+span{background:var(--ink);color:var(--paper)}
-  .choices input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
-  .draw{width:100%;padding:17px;font-size:18px;font-weight:800;font-family:var(--serif);
-    background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;letter-spacing:.02em}
-  .draw:hover{background:var(--red-dark)}
-  .draw:active{transform:translateY(1px)}
-  #result{display:none;margin-top:30px}
-  .ticket{border:1.5px solid var(--ink);background:#fffdf6;padding:22px 20px 8px;position:relative}
-  .ticket::before,.ticket::after{content:"";position:absolute;top:64px;width:22px;height:22px;
-    background:var(--paper);border:1.5px solid var(--ink);border-radius:50%}
-  .ticket::before{left:-13px}.ticket::after{right:-13px}
-  .ticket-head{display:flex;justify-content:space-between;align-items:flex-end;
-    border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:6px}
-  .ticket-head .t{font-family:var(--serif);font-size:21px;font-weight:900}
-  .ticket-head .d{font-size:12.5px;color:var(--muted);text-align:right}
-  .stamp{position:absolute;top:14px;right:16px;transform:rotate(8deg);color:var(--stamp);
-    border:2px solid var(--stamp);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:800;
-    letter-spacing:.14em;opacity:.85}
-  ol.course{list-style:none}
-  ol.course li{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:15px 0;
-    border-bottom:1px dashed var(--line);align-items:start;animation:rise .45s both}
-  ol.course li:last-child{border-bottom:none}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .time{font-family:var(--serif);font-weight:800;font-size:15px;color:var(--red);padding-top:2px}
-  .slot{font-size:12px;color:var(--muted);letter-spacing:.08em;font-weight:700}
-  .brand{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.25}
-  .brand .rank{color:var(--red);font-size:14px;vertical-align:3px;margin-left:5px;white-space:nowrap}
-  .why{font-size:13.5px;color:var(--muted);margin-top:2px}
-  .alts{font-size:12.5px;color:var(--muted);margin-top:5px}
-  .alts button{background:none;border:none;border-bottom:1px dotted var(--muted);color:var(--ink);
-    font:inherit;cursor:pointer;padding:0}
-  .alts button:hover{color:var(--red);border-color:var(--red)}
-  .src{font-size:12px;white-space:nowrap;padding-top:4px}
-  .src a{color:var(--stamp);font-weight:700;text-decoration:none;border-bottom:1px solid var(--stamp)}
-  .ticket-foot{border-top:1px dashed var(--line);padding:12px 0 14px;font-size:12.5px;color:var(--muted)}
-  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .actions button{padding:14px;font-size:15px;font-weight:700;border-radius:4px;cursor:pointer;font-family:var(--sans)}
-  .again{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink)}
-  .share{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-  .share:hover{background:var(--paper2)}
-  #toast{display:none;margin-top:12px;text-align:center;font-size:13.5px;color:var(--stamp);font-weight:700}
-  footer{margin-top:38px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--muted)}
-  footer a{color:var(--stamp)}
-  @media(max-width:480px){
-    ol.course li{grid-template-columns:50px 1fr}
-    .src{grid-column:2;padding-top:0}
-    .actions{grid-template-columns:1fr}
-  }
+  .choices span{display:inline-block;padding:13px 22px;border:1.5px solid var(--line);border-radius:999px;
+    font-size:16px;font-weight:750;background:#fff;transition:all .15s}
+  .choices input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .choices input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+  .draw{width:100%;margin-top:36px;padding:21px;font-size:19px;font-weight:900;font-family:var(--sans);
+    background:var(--yellow);color:var(--yellow-ink);border:none;border-radius:18px;cursor:pointer;
+    letter-spacing:-.01em;transition:transform .1s,background .15s}
+  .draw:hover{background:#ffdb4d}
+  .draw:active{transform:scale(.99)}
 
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);margin:4px 0 22px}
-  .tabs button{padding:13px;font-size:15.5px;font-weight:800;font-family:var(--serif);background:transparent;border:none;cursor:pointer;color:var(--ink)}
-  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-  .worries{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .worries button{padding:20px 14px;text-align:left;background:#fffdf6;border:1.5px solid var(--ink);border-radius:4px;cursor:pointer;font-family:var(--sans)}
-  .worries button:hover{border-color:var(--red)}
-  .worries .q{display:block;font-family:var(--serif);font-size:19px;font-weight:900}
-  .worries .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
-  #decision{display:none;margin-top:24px}
-  .verdict{border:1.5px solid var(--ink);background:#fffdf6;padding:24px 20px;position:relative;text-align:center}
-  .verdict .vq{font-size:13px;color:var(--muted);letter-spacing:.1em;font-weight:700}
-  .verdict .vbrand{font-family:var(--serif);font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.2;margin:10px 0 4px}
-  .verdict .vrank{color:var(--red);font-weight:800;font-size:15px}
-  .verdict .vwhy{color:var(--muted);font-size:14px;margin:10px auto 0;max-width:420px}
-  .verdict .vsrc{margin-top:14px;font-size:12.5px;color:var(--muted)}
-  .verdict .vsrc a{color:var(--stamp);font-weight:700}
-  .verdict .alts{margin-top:14px;font-size:13.5px}
+  #result{display:none;margin-top:38px}
+  .ticket{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:30px 26px 10px}
+  .ticket-head{padding-bottom:20px;border-bottom:2px solid var(--ink)}
+  .ticket-head .t{font-size:27px;font-weight:900;letter-spacing:-.03em}
+  .ticket-head .d{font-size:13.5px;color:var(--muted);margin-top:6px;font-weight:600}
+  ol.course{list-style:none}
+  ol.course li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;
+    border-bottom:1px solid var(--line);animation:rise .45s both}
+  ol.course li:last-child{border-bottom:none}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .time{font-weight:900;font-size:16px;padding-top:3px}
+  .slot{font-size:12.5px;color:var(--muted);font-weight:750;letter-spacing:.03em}
+  .slot a{text-decoration:none}
+  .brand{font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin-top:3px;word-break:keep-all}
+  .brand .rank{display:inline-block;vertical-align:4px;margin-left:8px;background:var(--yellow);
+    color:var(--yellow-ink);font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .why{font-size:14px;color:#5c594f;margin-top:6px}
+  .course .alts{border-top:none;padding-top:0;margin-top:12px;color:var(--muted);font-size:13.5px}
+  .course .alts button{background:#fff;border:1.5px solid var(--line);color:var(--ink);
+    padding:8px 14px;font-size:13.5px}
+  .course .alts button:hover{border-color:var(--ink);background:var(--yellow)}
+  .src{margin-top:12px;font-size:13px}
+  .src a{color:var(--ink);font-weight:800;text-underline-offset:3px}
+  .ticket-foot{border-top:1px solid var(--line);padding:16px 0 18px;font-size:13px;color:var(--muted)}
+
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--muted);line-height:1.65}
+  footer a{color:var(--ink);font-weight:700}
   .hidden{display:none!important}
-  @media(max-width:480px){.worries{grid-template-columns:1fr}}
+  @media(max-width:480px){
+    .sheet{padding:0 20px 60px}
+    header{padding-top:34px}
+    .actions{grid-template-columns:1fr}
+    ol.course li{grid-template-columns:54px 1fr;gap:12px}
+    .verdict{padding:28px 22px 26px;border-radius:22px}
+  }
 </style>
 </head>
 <body>
 <main class="sheet">
   <header>
-    <p class="kicker">오늘 뭐 하지</p>
-    <h1>고민은 그만.<br>AI가 뽑은 1위로<br>바로 정해 드립니다</h1>
+    <div class="brand-row">
+      <div class="logo">?</div>
+      <div class="brand-name">오늘 뭐 하지</div>
+      <div class="brand-week">측정 주<br><b id="week">불러오는 중</b></div>
+    </div>
+    <h1>고민은 그만.<br>AI가 뽑은 <span class="hl">1위</span>로<br>바로 정해 드립니다</h1>
     <p class="lede">AI 서비스 6곳에 물어 만든 브랜드 순위에서, 지금 고민에 맞는 <b>1위</b>를 바로 꺼내 드립니다. 마음에 안 들면 2·3위로 바꿀 수 있어요.</p>
     <p class="meta">
       <span>출처: <a href="https://www.genrank.com/ko-kr/contest" target="_blank" rel="noopener">GenRank.com</a></span>
-      <span>측정 주: <b id="week">불러오는 중</b></span>
       <span>순위는 AI 추천 언급 기준이며 품질·판매 순위가 아닙니다</span>
     </p>
   </header>
-
 
   <nav class="tabs" role="tablist">
     <button id="tabDecide" role="tab" aria-selected="true" type="button">바로 정하기</button>
@@ -127,10 +171,9 @@
     <div class="worries" id="worries"></div>
     <section id="decision" aria-live="polite">
       <div class="verdict">
-        <div class="stamp">AI 추천</div>
         <p class="vq" id="vQuestion"></p>
+        <span class="vrank" id="vRank"></span>
         <p class="vbrand" id="vBrand"></p>
-        <p class="vrank" id="vRank"></p>
         <p class="vwhy" id="vWhy"></p>
         <p class="alts" id="vAlts"></p>
         <p class="vsrc" id="vSrc"></p>
@@ -146,7 +189,7 @@
   <section id="courseMode" class="hidden">
   <form id="picker">
     <fieldset>
-      <legend><span class="no">하나.</span>누구와 보내는 하루인가요?</legend>
+      <legend><span class="no">01</span>누구와 보내는 하루인가요?</legend>
       <div class="choices" id="situation">
         <label><input type="radio" name="situation" value="date" checked><span>데이트</span></label>
         <label><input type="radio" name="situation" value="solo"><span>혼자</span></label>
@@ -155,7 +198,7 @@
       </div>
     </fieldset>
     <fieldset>
-      <legend><span class="no">둘.</span>오늘의 기분은요?</legend>
+      <legend><span class="no">02</span>오늘의 기분은요?</legend>
       <div class="choices" id="mood">
         <label><input type="radio" name="mood" value="calm" checked><span>느긋하게</span></label>
         <label><input type="radio" name="mood" value="active"><span>신나게</span></label>
@@ -163,7 +206,7 @@
       </div>
     </fieldset>
     <fieldset>
-      <legend><span class="no">셋.</span>지갑 사정은요?</legend>
+      <legend><span class="no">03</span>지갑 사정은요?</legend>
       <div class="choices" id="budget">
         <label><input type="radio" name="budget" value="light" checked><span>가볍게</span></label>
         <label><input type="radio" name="budget" value="full"><span>오늘은 제대로</span></label>
@@ -174,7 +217,6 @@
 
   <section id="result" aria-live="polite">
     <div class="ticket" id="ticket">
-      <div class="stamp">AI 추천</div>
       <div class="ticket-head">
         <div class="t" id="ticketTitle">오늘의 코스</div>
         <div class="d" id="ticketDate"></div>
@@ -188,7 +230,6 @@
     </div>
     <p id="toast"></p>
   </section>
-
   </section>
 
   <footer>
@@ -445,16 +486,16 @@ function render(){
     const alts = item.order.filter(o=>o!==item.chosen).map(o=>{
       const b = item.cat.brands[o];
       return `<button type="button" data-slot="${idx}" data-brand="${o}">${o+1}위 ${b.name}</button>`;
-    }).join(" · ");
+    }).join("");
     li.innerHTML = `
       <div class="time">${meta.time}</div>
       <div>
         <div class="slot">${meta.label} · <a href="${GENRANK}/c/${item.cat.slug}" target="_blank" rel="noopener" style="color:inherit">${item.cat.name}</a></div>
         <div class="brand">${brand.name}<span class="rank">AI 추천 ${item.chosen+1}위</span></div>
         <p class="why">${meta.why}</p>
-        <p class="alts">바꾸기: ${alts}</p>
-      </div>
-      <div class="src"><a href="${GENRANK}/e/${encodeURIComponent(brand.slug)}" target="_blank" rel="noopener">순위 보기 ↗</a></div>`;
+        <p class="alts"><span>바꾸기</span>${alts}</p>
+        <p class="src"><a href="${GENRANK}/e/${encodeURIComponent(brand.slug)}" target="_blank" rel="noopener">순위 보기 ↗</a></p>
+      </div>`;
     ol.appendChild(li);
   });
   ol.querySelectorAll(".alts button").forEach(btn=>{
@@ -480,24 +521,24 @@ function courseText(){
 function saveShareCard(){
   const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;
   const x=c.getContext("2d");
-  x.fillStyle="#f7f2e7";x.fillRect(0,0,W,H);
-  x.strokeStyle="#1d1a14";x.lineWidth=4;x.strokeRect(48,48,W-96,H-96);
-  x.fillStyle="#c63a2e";x.font="700 34px sans-serif";x.fillText("AI 취향 하루 코스",96,150);
-  x.fillStyle="#1d1a14";x.font="900 72px serif";x.fillText(current.label,96,240);
+  x.fillStyle="#faf9f6";x.fillRect(0,0,W,H);
+  x.strokeStyle="#141310";x.lineWidth=4;x.strokeRect(48,48,W-96,H-96);
+  x.fillStyle="#141310";x.font="700 34px sans-serif";x.fillText("AI 취향 하루 코스",96,150);
+  x.fillStyle="#141310";x.font="900 72px serif";x.fillText(current.label,96,240);
   let y=360;
   current.items.forEach(item=>{
     const b=item.cat.brands[item.chosen];
-    x.fillStyle="#c63a2e";x.font="800 40px serif";x.fillText(SLOT_META[item.slot].time,96,y);
-    x.fillStyle="#6f675a";x.font="600 30px sans-serif";
+    x.fillStyle="#141310";x.font="800 40px serif";x.fillText(SLOT_META[item.slot].time,96,y);
+    x.fillStyle="#767268";x.font="600 30px sans-serif";
     x.fillText(`${SLOT_META[item.slot].label} · ${item.cat.name}`,250,y-38);
-    x.fillStyle="#1d1a14";x.font="900 52px serif";
+    x.fillStyle="#141310";x.font="900 52px serif";
     const name=b.name.length>16?b.name.slice(0,16)+"…":b.name;
     x.fillText(name,250,y+22);
-    x.fillStyle="#c63a2e";x.font="800 32px sans-serif";
+    x.fillStyle="#141310";x.font="800 32px sans-serif";
     x.fillText(`AI 추천 ${item.chosen+1}위`,250,y+72);
     y+=185;
   });
-  x.fillStyle="#6f675a";x.font="600 30px sans-serif";
+  x.fillStyle="#767268";x.font="600 30px sans-serif";
   x.fillText(`출처: GenRank.com · 측정 주 ${rankings.week}`,96,H-110);
   const a=document.createElement("a");
   a.download="ai-course.png";a.href=c.toDataURL("image/png");a.click();
@@ -537,7 +578,7 @@ function renderWorries(){
   WORRIES.forEach((w,i)=>{
     const b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = `<span class="q">${w.q}</span><span class="s">${w.sub}</span>`;
+    b.innerHTML = `<span class="num">0${i+1}</span><span><span class="q">${w.q}</span><span class="s">${w.sub}</span></span><span class="arrow">→</span>`;
     b.addEventListener("click",()=>decide(i,0));
     box.appendChild(b);
   });
@@ -554,8 +595,8 @@ function renderDecision(){
   $("#vRank").textContent = "AI 추천 " + (decision.chosen+1) + "위";
   $("#vWhy").textContent = decision.worry.why;
   const alts = [0,1,2].filter(o=>o!==decision.chosen).map(o=>
-    `<button type="button" data-brand="${o}">${o+1}위 ${cat.brands[o].name}</button>`).join(" · ");
-  $("#vAlts").innerHTML = "바꾸기: " + alts;
+    `<button type="button" data-brand="${o}">${o+1}위 ${cat.brands[o].name}</button>`).join("");
+  $("#vAlts").innerHTML = "<span>바꾸기</span>" + alts;
   $("#vAlts").querySelectorAll("button").forEach(btn=>
     btn.addEventListener("click",()=>decide(decision.worryIdx,+btn.dataset.brand)));
   $("#vSrc").innerHTML = `출처: GenRank.com · 측정 주 ${rankings.week} · `
@@ -576,7 +617,7 @@ document.getElementById("vCopy").addEventListener("click",()=>{
   const text = `${decision.worry.q} 오늘은 ${brand.name} (AI 추천 ${decision.chosen+1}위)\n출처: GenRank.com (측정 주 ${rankings.week})`;
   navigator.clipboard && navigator.clipboard.writeText(text).catch(()=>{});
   const t=$("#vToast"); t.textContent="결과를 복사했어요."; t.style.display="block"; t.style.textAlign="center";
-  t.style.color="var(--stamp)"; t.style.fontWeight="700"; t.style.marginTop="12px";
+  t.style.color="var(--ink)"; t.style.fontWeight="700"; t.style.marginTop="12px";
   setTimeout(()=>t.style.display="none",3000);
 });
 
